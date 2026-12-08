@@ -5,7 +5,7 @@
 // The logo's heartbeat, measured from their logo file: x to the right, y upwards from the line it rests on.
 // A small beat, a tall one, the tallest, with three equal dips: the "M" of MEDICI.
 const BEAT = [[55, 0], [90, 116], [149, -164], [197, 194], [272, -164], [318, 231], [408, -157], [440, -39], [468, 0]];
-const BEAT_W = 468, BEAT_UP = 231;
+const BEAT_UP = 231;   // its height above the line. (Its width, 468, is used by the stylesheet.)
 
 function beatPath(width, baseline, start, scale) {
   let d = `M0 ${baseline} `;
@@ -16,53 +16,39 @@ function beatPath(width, baseline, start, scale) {
 const hero = document.querySelector("[data-hero]");
 const heroSvg = document.querySelector("[data-pulse-svg]");
 // Are the headline's own letters there yet? (No answer from the browser counts as yes.)
-const lettersIn = () => !document.fonts || !document.fonts.check || (document.fonts.check("1em Newsreader") && document.fonts.check("italic 1em Newsreader"));
+const lettersIn = () => !document.fonts || !document.fonts.check || ["1em Newsreader", "italic 1em Newsreader", '1em "IBM Plex Sans"'].every((f) => document.fonts.check(f));
 // A hidden ruler that reads the stylesheet's two values back as plain numbers: its width is where the heartbeat
-// starts, its height a hundred units of the logo's drawing.
+// starts, its height a hundred units of the logo's drawing. The stylesheet works both out, the script draws from them.
 const heroProbe = document.createElement("i");
 heroProbe.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:var(--pulse-x);height:calc(var(--u) * 100)";
 if (hero) hero.append(heroProbe);
 
 function layoutHero() {
   if (!hero || !heroSvg) return;
-  const W = hero.clientWidth;        // the line is drawn to this width
-  const V = window.innerWidth;       // the stylesheet works from this one (100vw), so both give the same numbers
-  const gutter = parseFloat(getComputedStyle(hero).paddingLeft) || 0;
-  // The right edge of the headline's own words (its lines are blocks, so the words are measured), taken from the
-  // opening's own left edge and at its real size, so the measure holds wherever the page is scrolled.
-  const box = hero.getBoundingClientRect();
-  const k = box.width / hero.offsetWidth || 1;
-  let right = 0;
-  for (const el of hero.querySelectorAll("h1 span")) {
-    const r = document.createRange();
-    r.selectNodeContents(el);
-    right = Math.max(right, (r.getBoundingClientRect().right - box.left) / k);
-  }
-  const edge = Math.max(24, V * 0.045);
-  let start = Math.max(right + 44, gutter + (V - 2 * gutter) * 0.57);
-  let scale = Math.min(1.08, (V - start - edge) / BEAT_W);
+  const W = hero.clientWidth;
   const narrow = matchMedia("(max-width: 899.98px)").matches;   // the stylesheet stacks the opening there
-  if (!narrow && !lettersIn()) {
-    // The headline is still set in a stand-in typeface: its measure would be wrong for a moment. Until the letters
-    // are in, the stylesheet's own estimate stands, and the line is drawn from that.
-    hero.removeAttribute("data-stacked");
-    hero.style.removeProperty("--u");
-    hero.style.removeProperty("--pulse-x");
-    const est = getComputedStyle(heroProbe);
-    start = parseFloat(est.width);
-    scale = parseFloat(est.height) / 100;
-  } else {
-    const stacked = narrow || scale < 0.6;
-    if (stacked) {
-      // No room beside the headline: the heartbeat follows it, towards the right.
-      scale = Math.min(0.62, Math.max(0.4, V / 880));
-      start = V - BEAT_W * scale - Math.max(20, V * 0.07);
+  hero.removeAttribute("data-stacked");
+  if (!narrow && lettersIn()) {
+    // Tell the stylesheet how wide the opening's words really are: the right edge of the widest line, from the
+    // words' own left edge. (Before the letters are in, its own estimate stands: a stand-in typeface would give
+    // a wrong measure for a moment.)
+    const text = hero.querySelector("[data-hero-text]");
+    const left = text.getBoundingClientRect().left;
+    let right = 0;
+    for (const el of text.querySelectorAll("h1 span, .hero-line")) {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      right = Math.max(right, r.getBoundingClientRect().right);
     }
-    hero.toggleAttribute("data-stacked", stacked);
-    // As lengths: --u is one unit of the logo's drawing on the screen. The stylesheet holds the same two values
-    // from the first paint (styles.css, "Opening"), so nothing moves when these arrive.
-    hero.style.setProperty("--u", `${scale.toFixed(4)}px`);
-    hero.style.setProperty("--pulse-x", `${start.toFixed(1)}px`);
+    hero.style.setProperty("--line", `${(right - left).toFixed(1)}px`);
+  }
+  // Read the stylesheet's result back as plain numbers (styles.css, "Opening").
+  const ruler = getComputedStyle(heroProbe);
+  let start = parseFloat(ruler.width), scale = parseFloat(ruler.height) / 100;
+  if (!narrow && scale < 0.6) {
+    // No room beside the words (very large text): the heartbeat follows them instead, as on a phone.
+    hero.setAttribute("data-stacked", "");
+    start = parseFloat(ruler.width); scale = parseFloat(ruler.height) / 100;
   }
   hero.parentElement.style.setProperty("--hero-h", `${hero.offsetHeight}px`);
 
