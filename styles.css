@@ -186,12 +186,13 @@ h1 em { font-style: italic; }
 .hero-contact {
   position: absolute; left: var(--gutter); top: calc(var(--u) * 231 + 13px + 1.9rem);
   max-width: calc(var(--pulse-x) - var(--gutter) - 1.5rem);
-  list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; gap: .35rem 2.4rem;
   font-size: .9375rem; color: rgba(255, 255, 255, .8);
 }
-.hero-contact a { text-decoration: none; }
-.hero-contact a:hover { color: #fff; text-decoration: underline; text-underline-offset: .35em; }
+.hero-contact ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem 2.4rem; }
+.hero-contact li a { text-decoration: none; }
+.hero-contact li a:hover { color: #fff; text-decoration: underline; text-underline-offset: .35em; }
+/* Under the line, the small way to the contact block. */
+.hero-contact .link-arrow { margin-top: 1.1rem; color: #fff; }
 
 /* Where the headline has no room beside the heartbeat, the heartbeat follows it instead: on every screen under
    900 px (in the stylesheet, so it is there at the first paint), and wherever main.js finds the room too tight
@@ -200,12 +201,14 @@ h1 em { font-style: italic; }
   .hero { --u: clamp(.4px, 100vw / 880, .62px); --pulse-x: calc(100vw - var(--u) * 468 - max(20px, 7vw)); }
   .hero .hero-foot { margin-top: 1.5rem; }
   .hero .pulse { height: calc(var(--u) * 395 + 26px); }
-  .hero .hero-contact { position: static; max-width: none; padding: 0 var(--gutter) 2rem; margin-top: 1.1rem; flex-direction: column; gap: .5rem; }
+  .hero .hero-contact { position: static; max-width: none; padding: 0 var(--gutter) 2rem; margin-top: 1.1rem; }
+  .hero .hero-contact ul { flex-direction: column; gap: .5rem; }
 }
 .hero[data-stacked] { --u: clamp(.4px, 100vw / 880, .62px); --pulse-x: calc(100vw - var(--u) * 468 - max(20px, 7vw)); }
 .hero[data-stacked] .hero-foot { margin-top: 1.5rem; }
 .hero[data-stacked] .pulse { height: calc(var(--u) * 395 + 26px); }
-.hero[data-stacked] .hero-contact { position: static; max-width: none; padding: 0 var(--gutter) 2rem; margin-top: 1.1rem; flex-direction: column; gap: .5rem; }
+.hero[data-stacked] .hero-contact { position: static; max-width: none; padding: 0 var(--gutter) 2rem; margin-top: 1.1rem; }
+.hero[data-stacked] .hero-contact ul { flex-direction: column; gap: .5rem; }
 
 /* ---------- Sections ---------- */
 .band { padding: clamp(4.5rem, 9vw, 8.5rem) var(--gutter); }
