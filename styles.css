@@ -1,0 +1,373 @@
+/* MEDICI LT.
+   Two typefaces: Newsreader for the large lines, IBM Plex Sans for everything else.
+   One picture on the whole site: the founder's portrait.
+   One idea: the heartbeat of their logo, drawn as a single line (the opening, each section title, the footer). */
+
+:root {
+  --night: #060A22;
+  --ink: #0C1236;
+  --ink-2: #4B5170;
+  --paper: #FCFCFD;
+  --mist: #F3F5FA;
+  --rule: #DCDFEA;
+  --c1: #38D5F5;
+  --c2: #4D6BFF;
+  --c3: #8D4BFF;
+  --c4: #E04BD2;
+  --signal: linear-gradient(90deg, var(--c1), var(--c2) 42%, var(--c3) 72%, var(--c4));
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  /* Helvetica Neue and Arial run as wide as IBM Plex Sans, so the words stay in place when the typeface arrives. */
+  --sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --pad: clamp(1.25rem, 5.5vw, 5.5rem);
+  /* One column for the whole site, at most 84rem wide and centred: the header, the opening, every section and
+     the footer hang on its two edges, on a wide screen too. */
+  --gutter: max(var(--pad), calc(50vw - 42rem));
+  --h1: clamp(2.55rem, 5.5vw, 5.2rem);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5.5rem; interpolate-size: allow-keywords; }
+body {
+  margin: 0;
+  font: 400 1.0625rem/1.62 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+p { margin: 0; text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.top :focus-visible, .sheet :focus-visible, .hero :focus-visible, .page-top :focus-visible, .foot :focus-visible { outline-color: #fff; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; background: #fff; color: var(--ink); padding: .6rem 1rem; }
+.skip:focus { top: 1rem; }
+main:focus { outline: none; }   /* the skip link moves focus here: the content itself needs no ring */
+
+/* ---------- Header: clear over the opening, a slim night bar once the page has moved ---------- */
+.top {
+  position: fixed; inset: 0 0 auto 0; z-index: 6;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.6rem var(--gutter);
+  color: #fff;
+  transition: padding .35s var(--ease), background-color .35s, box-shadow .35s;
+}
+.top[data-solid] { padding-block: .85rem; background: var(--night); box-shadow: 0 1px 0 rgba(255, 255, 255, .08); }
+.brand { --h: 2.9rem; display: flex; align-items: center; gap: 1.15rem; flex: none; color: #fff; text-decoration: none; }
+.brand img { display: block; height: var(--h); width: auto; }
+/* "Consulting" beside the logo, in the spaced capitals of their old opening, after a fine rule. */
+.brand-word { display: flex; align-items: center; gap: 1.15rem; font: 500 .6875rem/1 var(--sans); letter-spacing: .44em; text-transform: uppercase; color: rgba(255, 255, 255, .82); }
+.brand-word::before { content: ""; width: 1px; height: 1.5rem; background: rgba(255, 255, 255, .32); }
+.nav { display: flex; align-items: center; gap: 2.4rem; font-size: .9375rem; font-weight: 500; }
+.nav a, .menu-button { color: rgba(255, 255, 255, .88); text-decoration: none; transition: color .2s; }
+.nav a:hover, .menu-button:hover, .menu-button[aria-expanded="true"] { color: #fff; }
+.menu { position: relative; }
+.menu-button { font: inherit; background: none; border: 0; padding: .5rem 0; cursor: pointer; display: inline-flex; align-items: center; gap: .55rem; }
+.menu-button::after { content: ""; width: .42rem; height: .42rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-.14rem) rotate(45deg); transition: transform .25s; }
+.menu-button[aria-expanded="true"]::after { transform: translateY(.08rem) rotate(-135deg); }
+.menu-list {
+  position: absolute; left: -1.1rem; top: calc(100% + .6rem); min-width: 19.5rem;
+  margin: 0; padding: .5rem; list-style: none;
+  background: #0A0F33; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 24px 60px -20px rgba(0, 0, 0, .6);
+  opacity: 0; visibility: hidden; transform: translateY(-.35rem); transition: opacity .2s, transform .2s, visibility .2s;
+}
+/* A bridge over the gap, so the pointer can travel from the word to its list. */
+.menu-list::before { content: ""; position: absolute; left: 0; right: 0; top: -.7rem; height: .7rem; }
+.menu-button[aria-expanded="true"] + .menu-list { opacity: 1; visibility: visible; transform: none; }
+.menu-list a { display: block; padding: .65rem .9rem; }
+.menu-list a:hover { background: rgba(255, 255, 255, .07); }
+.burger { display: none; font: 500 .9375rem/1 var(--sans); color: #fff; background: none; border: 0; padding: .6rem 0; cursor: pointer; }
+
+.button {
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: .95rem 1.5rem; border-radius: 999px;
+  background: #fff; color: var(--ink);
+  font: 600 .9375rem/1 var(--sans); text-decoration: none;
+}
+/* The arrow is drawn, not typed: an arrow character would bring in a third typeface. */
+.arrow { flex: none; width: .95em; height: .6em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.link-arrow:hover .arrow { transform: translateX(4px); }
+.nav .button-line { background: transparent; color: #fff; padding: .72rem 1.25rem; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); transition: box-shadow .2s; }
+.nav .button-line:hover { box-shadow: inset 0 0 0 1px #fff; }
+
+/* The phone menu */
+.sheet { position: fixed; inset: 0; z-index: 5; background: var(--night); color: #fff; padding: 6.5rem var(--gutter) 2rem; overflow: auto; }
+.sheet nav { display: grid; gap: .1rem; }
+.sheet a { font: 400 1.75rem/1.2 var(--serif); letter-spacing: -.015em; text-decoration: none; padding: .55rem 0; }
+.sheet-label { font: 500 .75rem/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: rgba(255, 255, 255, .6); margin: 1.4rem 0 .4rem; }
+.sheet-gap { margin-top: 1.4rem; }
+
+/* ---------- Opening ---------- */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100svh;
+  display: grid; grid-template-rows: 1fr auto;
+  padding: 7.5rem var(--gutter) 0;
+  color: #fff;
+  /* The heartbeat's place and size, worked out from the screen's width alone, so the opening stands in its final
+     place at the first paint, whenever the script arrives. main.js then sets the same two values from the
+     headline it measures.
+     --line: the width of the headline's longest line ("ideators and innovators"), about 9.5 em in Newsreader and
+             a little less at its smaller optical sizes. The numbers belong to this headline.
+     --pulse-x: where the heartbeat starts. --u: one unit of the logo's drawing, as a length on the screen. */
+  --line: min(var(--h1) * 10.342 - 61.13px, var(--h1) * 9.493);
+  --pulse-x: max(var(--gutter) + var(--line) + 44px, var(--gutter) + (100vw - 2 * var(--gutter)) * .57);
+  --u: min(1.08px, (100vw - var(--pulse-x) - max(24px, 4.5vw)) / 468);
+  background:
+    radial-gradient(56rem 36rem at 80% 74%, rgba(96, 62, 255, .32), transparent 62%),
+    radial-gradient(40rem 26rem at 100% 24%, rgba(46, 150, 255, .14), transparent 62%),
+    radial-gradient(46rem 30rem at 0% 112%, rgba(36, 196, 238, .14), transparent 62%),
+    linear-gradient(180deg, #050820 0%, #070B26 55%, #090E30 100%);
+}
+/* A whisper of grain, so the dark gradients never band. */
+.hero::before, .foot::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; pointer-events: none; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.hero-text { align-self: center; position: relative; z-index: 2; padding-bottom: 1rem; }
+h1 { font: 400 var(--h1)/1.04 var(--serif); letter-spacing: -.022em; margin: 0; }
+h1 em { font-style: italic; }
+.lit { color: transparent; -webkit-background-clip: text; background-clip: text; padding-right: .06em; }
+.lit-a { background-image: linear-gradient(90deg, #6FE3FA, #7C92FF); }
+.lit-b { background-image: linear-gradient(90deg, #A98BFF, #F08BE4); }
+
+/* The words arrive once, line by line (only while the page carries the "arrive" mark, see index.html). */
+.arrive h1 span, .arrive .hero-contact { animation: rise .9s var(--ease) both; }
+.arrive h1 span:nth-child(1) { animation-delay: .12s; }
+.arrive h1 span:nth-child(2) { animation-delay: .22s; }
+.arrive h1 span:nth-child(3) { animation-delay: .32s; }
+.arrive .hero-contact { animation-delay: .55s; }
+@keyframes rise { from { opacity: 0; transform: translateY(1.1rem); } }
+
+/* The heartbeat. main.js draws the path to the screen's width. */
+.hero-foot { position: relative; margin-inline: calc(-1 * var(--gutter)); margin-top: calc(var(--u) * -231 + 2.75rem); z-index: 1; }
+.pulse { height: calc(var(--u) * 395 + 26px + 2.25rem); pointer-events: none; }
+.pulse svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pulse path { fill: none; stroke: url(#signal); stroke-linejoin: miter; stroke-miterlimit: 14; }
+.pulse-base { stroke-width: 1.7; opacity: .55; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 2.1s cubic-bezier(.65, 0, .2, 1) .35s forwards; }
+/* The light that travels along the line, as on a heart monitor: a long soft tail, a brighter middle, a white head.
+   It makes ONE pass, once, when the page has arrived (main.js adds "run"), and it is over within five seconds.
+   It never runs again. A light that loops or restarts would need a pause control (WCAG 2.2.2). */
+.pulse .pulse-live { stroke: url(#signal-light); stroke-linecap: round; stroke-dasharray: var(--seg) calc(var(--len) * 3); stroke-dashoffset: var(--seg); }
+.pulse.run .pulse-live { animation: sweep var(--run, 3s) linear both; }
+.pulse-tail { --seg: calc(var(--len) * .26); stroke-width: 1.7; opacity: .55; }
+.pulse-mid  { --seg: calc(var(--len) * .12); stroke-width: 2.1; opacity: .9; }
+.pulse .pulse-head { --seg: calc(var(--len) * .018); stroke: #fff; stroke-width: 2.8; filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px rgba(170, 150, 255, 1)) drop-shadow(0 0 26px rgba(130, 110, 255, .8)); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+/* All three strokes lead with the same point; the longest one (26 % of the line) has to clear the end. */
+@keyframes sweep {
+  from { stroke-dashoffset: var(--seg); }
+  to { stroke-dashoffset: calc(var(--seg) - var(--len) * 1.26); }
+}
+.hero-contact {
+  position: absolute; left: var(--gutter); top: calc(var(--u) * 231 + 13px + 1.9rem);
+  max-width: calc(var(--pulse-x) - var(--gutter) - 1.5rem);
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: .35rem 2.4rem;
+  font-size: .9375rem; color: rgba(255, 255, 255, .8);
+}
+.hero-contact a { text-decoration: none; }
+.hero-contact a:hover { color: #fff; text-decoration: underline; text-underline-offset: .35em; }
+
+/* Where the headline has no room beside the heartbeat, the heartbeat follows it instead: on every screen under
+   900 px (in the stylesheet, so it is there at the first paint), and wherever main.js finds the room too tight
+   on a wider one (very large text). The same rules, for both. */
+@media (max-width: 899.98px) {
+  .hero { --u: clamp(.4px, 100vw / 880, .62px); --pulse-x: calc(100vw - var(--u) * 468 - max(20px, 7vw)); }
+  .hero .hero-foot { margin-top: 1.5rem; }
+  .hero .pulse { height: calc(var(--u) * 395 + 26px); }
+  .hero .hero-contact { position: static; max-width: none; padding: 0 var(--gutter) 2rem; margin-top: 1.1rem; flex-direction: column; gap: .5rem; }
+}
+.hero[data-stacked] .hero-foot { margin-top: 1.5rem; }
+.hero[data-stacked] .pulse { height: calc(var(--u) * 395 + 26px); }
+.hero[data-stacked] .hero-contact { position: static; max-width: none; padding: 0 var(--gutter) 2rem; margin-top: 1.1rem; flex-direction: column; gap: .5rem; }
+
+/* ---------- Sections ---------- */
+.band { padding: clamp(4.5rem, 9vw, 8.5rem) var(--gutter); }
+.band-mist { background: var(--mist); }
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2rem, 6vw, 6rem); }
+.split-gap { margin-top: clamp(3.5rem, 7vw, 6.5rem); }
+h2 { font: 400 clamp(2.1rem, 3.5vw, 3.2rem)/1.05 var(--serif); letter-spacing: -.02em; margin: 0; }
+/* Each section title carries a short piece of the line. */
+h2::before { content: ""; display: block; width: 2.75rem; height: 2px; margin-bottom: 1.6rem; background: var(--signal); }
+.n, .services li::before { font: 500 .8125rem/1 var(--sans); letter-spacing: .14em; color: var(--ink-2); }
+
+/* Industry focus: four names. Each opens its text in place, one at a time. */
+.focus { border-top: 1px solid var(--rule); }
+.focus details { border-bottom: 1px solid var(--rule); }
+.focus summary {
+  display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) auto; column-gap: 1.25rem; align-items: baseline;
+  padding: 1.9rem 0 2rem; cursor: pointer; list-style: none;
+  background: var(--signal) left bottom / 0 2px no-repeat; transition: background-size .55s var(--ease);
+}
+.focus summary::-webkit-details-marker { display: none; }
+.focus summary:hover, .focus summary:focus-visible { background-size: 100% 2px; }
+.focus details[open] summary { background-size: 0 2px; }
+.focus .name { margin: 0; font: 400 clamp(1.7rem, 2.6vw, 2.35rem)/1.1 var(--serif); letter-spacing: -.016em; }
+/* A plus that turns into a minus. */
+.focus summary::after {
+  content: ""; width: 1.05rem; height: 1.05rem; align-self: center;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  transition: transform .45s var(--ease), background-size .3s;
+}
+.focus details[open] summary::after { transform: rotate(180deg); background-size: 100% 1.5px, 1.5px 0; }
+.focus-body { padding: 0 0 2.6rem calc(3.25rem + 1.25rem); max-width: 47rem; color: var(--ink-2); }
+.focus-body > * + * { margin-top: 1.05rem; }
+.focus-body a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+/* Opening and closing glide where the browser can animate a height (elsewhere they simply open). */
+.focus details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .5s var(--ease), opacity .4s, content-visibility .5s allow-discrete; }
+.focus details[open]::details-content { block-size: auto; opacity: 1; }
+.focus.still details::details-content { transition: none; }
+/* The questions an innovator asks, set as questions. */
+.questions { list-style: none; padding: .35rem 0 .35rem 1.25rem; border-left: 2px solid; border-image: linear-gradient(180deg, var(--c1), var(--c2) 42%, var(--c3) 72%, var(--c4)) 1; }
+.questions li { font: italic 400 clamp(1.2rem, 1.6vw, 1.4rem)/1.35 var(--serif); color: var(--ink); }
+.questions li + li { margin-top: .45rem; }
+
+.services { list-style: none; margin: 0; padding: 0; counter-reset: s; border-top: 1px solid var(--rule); }
+.services li {
+  counter-increment: s;
+  display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 1.25rem; align-items: baseline;
+  padding: 1.45rem 0 1.5rem; border-bottom: 1px solid var(--rule);
+  font: 400 clamp(1.3rem, 1.9vw, 1.65rem)/1.25 var(--serif); letter-spacing: -.012em;
+}
+.services li::before { content: counter(s, decimal-leading-zero); }
+
+/* About */
+.lead { font: 400 clamp(1.5rem, 2.5vw, 2.2rem)/1.26 var(--serif); letter-spacing: -.016em; max-width: 50rem; }
+.lead-after { margin-top: 1.6rem; color: var(--ink-2); max-width: 41rem; }
+h3 { margin: 0; font: 400 1.5rem/1.2 var(--serif); letter-spacing: -.012em; }
+.side { font-size: clamp(1.25rem, 1.7vw, 1.5rem); padding-top: 1.45rem; max-width: 14rem; }
+.expertise { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3.5vw, 3.5rem); border-top: 1px solid var(--rule); }
+.expertise > div { padding: 1.5rem 0 1.7rem; border-bottom: 1px solid var(--rule); }
+.expertise dt { font: 400 clamp(1.25rem, 1.7vw, 1.5rem)/1.2 var(--serif); letter-spacing: -.012em; }
+.expertise dd { margin: .6rem 0 0; color: var(--ink-2); font-size: 1rem; }
+.founder { align-items: start; }
+.founder figure { margin: 0; }
+.founder img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; }
+.founder-text .lead { font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.3; max-width: 44rem; }
+.founder-text > p:not(.lead) { margin-top: 1.05rem; color: var(--ink-2); max-width: 44rem; }
+.founder-text > .lead + p { margin-top: 1.6rem; }
+.link-arrow { display: inline-flex; align-items: center; gap: .55rem; margin-top: 2rem; font-weight: 600; font-size: .9375rem; text-decoration: none; padding-bottom: .3rem; background: var(--signal) left bottom / 100% 2px no-repeat; }
+
+/* ---------- A reading page (privacy policy) ---------- */
+.page-top {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(8.5rem, 16vw, 12rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+  color: #fff;
+  background:
+    radial-gradient(52rem 30rem at 84% 120%, rgba(96, 62, 255, .3), transparent 62%),
+    radial-gradient(40rem 24rem at 0% 0%, rgba(36, 196, 238, .1), transparent 62%),
+    linear-gradient(180deg, #050820, #080C2A);
+}
+.page-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--signal); opacity: .75; }
+.page-top .split { align-items: end; }
+.back { display: inline-flex; align-items: center; gap: .55rem; font-weight: 500; font-size: .9375rem; text-decoration: none; color: rgba(255, 255, 255, .86); padding-block: .25rem; }
+.back .arrow { transform: scaleX(-1); }
+.back:hover { color: #fff; }
+.back:hover .arrow { transform: translateX(-4px) scaleX(-1); }
+.page-top h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); }
+.prose { max-width: 44rem; }
+.prose h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.15; margin-top: 2.9rem; }
+.prose h2::before { display: none; }
+.prose h2:first-child { margin-top: 0; }
+.prose p { margin-top: 1rem; color: var(--ink-2); }
+.prose a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .25em; overflow-wrap: anywhere; }
+
+/* ---------- Contact and footer ---------- */
+.foot {
+  position: relative; isolation: isolate; overflow: hidden;
+  color: #fff; padding: clamp(4.5rem, 9vw, 8.5rem) var(--gutter) 1.75rem;
+  background:
+    radial-gradient(52rem 30rem at 12% 118%, rgba(96, 62, 255, .28), transparent 62%),
+    radial-gradient(40rem 24rem at 100% 0%, rgba(36, 196, 238, .1), transparent 62%),
+    linear-gradient(180deg, #060A22, #080C2A);
+}
+.contact-big {
+  display: block; width: fit-content;
+  font: 400 clamp(1.7rem, 3.6vw, 3.2rem)/1.2 var(--serif); letter-spacing: -.02em;
+  text-decoration: none; padding-bottom: .12em;
+  overflow-wrap: anywhere;   /* a long address breaks before it is cut off (narrow screens, wide text spacing) */
+  background: var(--signal) left bottom / 0 2px no-repeat; transition: background-size .5s var(--ease);
+}
+.contact-big:hover, .contact-big:focus-visible { background-size: 100% 2px; }
+.contact-small { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 2.4rem; font-size: .9375rem; color: rgba(255, 255, 255, .8); }
+.contact-small a { text-decoration: none; padding-block: .15rem; }
+.contact-small a:hover { color: #fff; text-decoration: underline; text-underline-offset: .35em; }
+.foot-line { margin: clamp(3rem, 7vw, 5.5rem) calc(-1 * var(--gutter)) 0; height: 110px; pointer-events: none; }
+.foot-line svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.foot-line path { fill: none; stroke: url(#signal-foot); stroke-width: 1.5; stroke-linejoin: miter; stroke-miterlimit: 14; opacity: .7; }
+.foot-row { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2.4rem; padding-top: 1.5rem; font-size: .875rem; color: rgba(255, 255, 255, .72); }
+.foot-row a { text-decoration: none; padding-block: .25rem; }
+.foot-row a:hover { color: #fff; text-decoration: underline; text-underline-offset: .35em; }
+.brand-small { --h: 1.75rem; }
+
+/* ---------- Smaller screens ---------- */
+@media (min-width: 900px) {
+  h1 span { display: block; }
+}
+@media (max-width: 899.98px) {
+  .nav { display: none; }
+  .burger { display: block; }
+  .top { padding-block: 1.15rem; }
+  .top[data-solid] { padding-block: .8rem; }
+  .brand { --h: 2.15rem; gap: .8rem; }
+  .brand-word { gap: .8rem; font-size: .625rem; letter-spacing: .36em; }
+  .brand-word::before { height: 1.2rem; }
+  .hero { padding-top: 6.25rem; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  h2 { margin-bottom: 2.25rem; }
+  .side { padding-top: 0; margin-bottom: 1.25rem; max-width: none; }
+  .founder figure { max-width: 20rem; margin-bottom: 2.25rem; }
+}
+@media (max-width: 640px) {
+  .expertise { grid-template-columns: minmax(0, 1fr); }
+  .focus summary, .services li { grid-template-columns: 2.4rem minmax(0, 1fr) auto; column-gap: .75rem; }
+  .services li { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .focus-body { padding-left: calc(2.4rem + .75rem); }
+  /* The footer's last row on a phone: the logo on its own line, the two links side by side under it. */
+  .foot-row { column-gap: 1.5rem; }
+  .foot-row .brand { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .arrive h1 span, .arrive .hero-contact { animation: none; }
+  .pulse-base { animation: none; stroke-dashoffset: 0; opacity: .9; }
+  .pulse .pulse-live { animation: none; display: none; }
+  * { transition-duration: .01ms !important; }
+}
+
+/* ---------- Layers ----------
+   Two, and only where the visitor scrolls: nothing here moves by itself.
+   1. The opening holds while the paper page slides up over it. As the paper arrives, the opening recedes a
+      little: it settles back and dims into the night.
+   2. At the end, the page lifts off the contact block, which waits under it.
+   Plain position: sticky. main.js only measures (the opening's height, whether the contact block fits the screen).
+   Off for reduced motion: the page then simply scrolls. */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. The track holds the opening for one screen of scrolling, the paper is pulled up by the same, so the page
+        keeps its height and the opening is let go the moment it is covered. */
+  .hero-track { position: relative; background: var(--night); }
+  .hero-track::after { content: ""; display: block; height: 100svh; }
+  .hero { position: sticky; top: min(0px, calc(100svh - var(--hero-h, 100svh))); }
+  .paper-sheet { position: relative; z-index: 2; margin-top: -100svh; background: var(--paper); box-shadow: 0 -24px 60px -18px rgba(2, 4, 18, .55); }
+
+  /* 2. The page lies on the contact block; the block waits at the bottom of the screen until the page lifts off it.
+        Only where the whole block fits under the header (main.js sets data-lift), else it scrolls as usual. */
+  main { position: relative; z-index: 1; background: var(--paper); }   /* its own paper, so the block under it never shows through */
+  .foot[data-lift] { position: sticky; bottom: 0; z-index: 0; }
+}
+
+/* The recede, driven by the scroll itself where the browser can (Chrome, Edge, Safari 26). Elsewhere the layers
+   work without it. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero { transform-origin: 50% 0; animation: recede linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #02030D; opacity: 0;
+                   animation: dim linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+  }
+}
+@keyframes recede { to { transform: scale(.94); } }
+@keyframes dim { to { opacity: .5; } }

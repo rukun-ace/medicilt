@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- A design concept, not the live site: kept out of search engines. -->
+<meta name="robots" content="noindex">
+<title>Accessibility statement – MEDICI LT</title>
+<meta name="theme-color" content="#060A22">
+<link rel="icon" href="../assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- display=block: the words wait a moment for their own typeface, and never change shape in front of the visitor. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="MEDICI LT Consulting, home">
+    <img src="../assets/logo-white.png" alt="MEDICI LT" width="1287" height="395">
+    <span class="brand-word">Consulting</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <div class="menu" data-menu>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="focus-menu">Industry focus</button>
+      <ul id="focus-menu" class="menu-list">
+        <li><a href="../#medtech">MedTech</a></li>
+        <li><a href="../#healthtech">HealthTech</a></li>
+        <li><a href="../#biotech">BioTech</a></li>
+        <li><a href="../#healthcare-strategy-and-management">Healthcare strategy and management</a></li>
+      </ul>
+    </div>
+    <a href="../#services">Services</a>
+    <a href="../#about">About</a>
+    <a class="button button-line" href="#contact">Contact us</a>
+  </nav>
+  <button type="button" class="burger" aria-expanded="false" aria-controls="sheet">Menu</button>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Menu">
+    <a href="../">MEDICI LT</a>
+    <p class="sheet-label">Industry focus</p>
+    <a href="../#medtech">MedTech</a>
+    <a href="../#healthtech">HealthTech</a>
+    <a href="../#biotech">BioTech</a>
+    <a href="../#healthcare-strategy-and-management">Healthcare strategy and management</a>
+    <a class="sheet-gap" href="../#services">Services</a>
+    <a href="../#about">About</a>
+    <a href="#contact">Contact us</a>
+  </nav>
+</div>
+
+<main id="main" tabindex="-1">
+  <div class="page-top">
+    <div class="split">
+      <a class="back" href="../"><svg class="arrow" viewBox="0 0 16 10" aria-hidden="true" focusable="false"><path d="M1 5h14M10.5 1 15 5l-4.5 4"/></svg> MEDICI LT</a>
+      <h1>Accessibility statement</h1>
+    </div>
+  </div>
+  <section class="band">
+    <div class="split">
+      <div></div>
+      <div class="prose">
+        <h2>Our commitment</h2>
+        <p>Medici LT wants everyone to be able to use this website, including people who use a screen reader, a keyboard or magnification.</p>
+        <h2>Conformance status</h2>
+        <p>This website conforms to the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA. That also meets the web requirements of EN 301 549, the European standard the European Accessibility Act refers to.</p>
+        <h2>Feedback and contact</h2>
+        <p>If something on this website does not work for you, please tell us: <a href="mailto:justina@medicilt.com">justina@medicilt.com</a> or <a href="tel:+37067026450">+370 670 26450</a>.</p>
+        <h2>Date</h2>
+        <p>This statement was prepared on 8 December 2026.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Layer two: the page lifts off the contact block, which waits under it (styles.css, "Layers"). -->
+<footer class="foot" id="contact" data-foot>
+  <div class="split">
+    <h2>Contact us</h2>
+    <div class="contact">
+      <a class="contact-big" href="mailto:justina@medicilt.com">justina@medicilt.com</a>
+      <a class="contact-big" href="tel:+37067026450">+370 670 26450</a>
+      <ul class="contact-small">
+        <li>Talino g. 67, LT-05200 Vilnius</li>
+        <li><a href="https://medicilt.com/">www.medicilt.com</a></li>
+        <li><a href="https://www.linkedin.com/in/justina-janu%C5%A1evi%C4%8Dien%C4%97-58824463/" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-line" aria-hidden="true">
+    <svg data-foot-svg focusable="false">
+      <!-- The footer carries its own colours, so its line shows on every page (the opening's are only on the home page). -->
+      <defs>
+        <linearGradient id="signal-foot" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0">
+          <stop offset="0" stop-color="#38D5F5"/>
+          <stop offset=".42" stop-color="#4D6BFF"/>
+          <stop offset=".72" stop-color="#9A66FF"/>
+          <stop offset="1" stop-color="#F06BE0"/>
+        </linearGradient>
+      </defs>
+      <path data-foot-path/>
+    </svg>
+  </div>
+  <div class="foot-row">
+    <a class="brand brand-small" href="../" aria-label="MEDICI LT, home">
+      <img src="../assets/logo-white.png" alt="MEDICI LT" width="1287" height="395" loading="lazy">
+    </a>
+    <a href="../privacy-policy/">Privacy policy</a>
+    <a href="./" aria-current="page">Accessibility statement</a>
+  </div>
+</footer>
+
+<script type="module" src="../main.js"></script>
+</body>
+</html>
