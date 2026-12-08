@@ -188,9 +188,6 @@ h1 em { font-style: normal; }   /* the coloured words stand upright: no slanted 
   max-width: calc(var(--pulse-x) - var(--gutter) - 1.5rem);
   font-size: .9375rem; color: rgba(255, 255, 255, .8);
 }
-.hero-contact ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem 2.4rem; }
-.hero-contact li a { text-decoration: none; }
-.hero-contact li a:hover { color: #fff; text-decoration: underline; text-underline-offset: .35em; }
 /* Under the line, the small way to the contact block. */
 .hero-contact .link-arrow { margin-top: 1.1rem; color: #fff; }
 
@@ -202,13 +199,11 @@ h1 em { font-style: normal; }   /* the coloured words stand upright: no slanted 
   .hero .hero-foot { margin-top: 1.5rem; }
   .hero .pulse { height: calc(var(--u) * 395 + 26px); }
   .hero .hero-contact { position: static; max-width: none; padding: 0 var(--gutter) 2rem; margin-top: 1.1rem; }
-  .hero .hero-contact ul { flex-direction: column; gap: .5rem; }
 }
 .hero[data-stacked] { --u: clamp(.4px, 100vw / 880, .62px); --pulse-x: calc(100vw - var(--u) * 468 - max(20px, 7vw)); }
 .hero[data-stacked] .hero-foot { margin-top: 1.5rem; }
 .hero[data-stacked] .pulse { height: calc(var(--u) * 395 + 26px); }
 .hero[data-stacked] .hero-contact { position: static; max-width: none; padding: 0 var(--gutter) 2rem; margin-top: 1.1rem; }
-.hero[data-stacked] .hero-contact ul { flex-direction: column; gap: .5rem; }
 
 /* ---------- Sections ---------- */
 .band { padding: clamp(4.5rem, 9vw, 8.5rem) var(--gutter); }
@@ -310,6 +305,12 @@ h3 { margin: 0; font: 400 1.5rem/1.2 var(--serif); letter-spacing: -.012em; }
     radial-gradient(40rem 24rem at 100% 0%, rgba(36, 196, 238, .1), transparent 62%),
     linear-gradient(180deg, #060A22, #080C2A);
 }
+/* How to reach her, in large letters, and the company's details as a small block beside them, at the far edge:
+   heading, large letters and details hang from one line. Where the two have no room side by side, the details
+   follow underneath. Beside the large letters they add no height, so the contact block still fits under the
+   page (the lift). */
+.contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 2rem 2.4rem; }
+.contact-details { font-size: .9375rem; color: rgba(255, 255, 255, .8); }
 .contact-big {
   display: block; width: fit-content;
   font: 400 clamp(1.7rem, 3.6vw, 3.2rem)/1.2 var(--serif); letter-spacing: -.02em;
