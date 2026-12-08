@@ -334,6 +334,7 @@ h3 { margin: 0; font: 400 1.5rem/1.2 var(--serif); letter-spacing: -.012em; }
    typefaces: .82 is the large step less the part of a large line under its letters (.5), and 1.0625rem is the
    way from the top of a small line to its letters' line. research/contact-lines.mjs measures the result. */
 @media (min-width: 900px) {
+  .foot .split { align-items: baseline; }   /* "Contact us" and the email stand on one line, the details with them */
   .contact-details { line-height: max(1.5em, calc(var(--big) * .66)); }
   .contact-small { margin-top: calc(var(--big) * .82 - 1.0625rem); }
 }
