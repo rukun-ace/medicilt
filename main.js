@@ -141,13 +141,48 @@ if (bar && "IntersectionObserver" in window) {
 // so the old position would point at the wrong text.
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 const focusBox = document.querySelector(".focus");
+// Pressing an industry opens it in place. Only one is open at a time, so opening one closes the one before it, and
+// if that one was higher up, its closing text pulled the pressed title up the screen (by more than a screen on a
+// phone). So on every frame of the glide the page moves by exactly as much as the layout has moved the title since
+// the press: the title stays under the finger. Only the layout's own shift is taken back (the title's place in the
+// page, not on the screen), so the reader's own scrolling is left alone.
+let hold = 0;
+function letGo() {
+  cancelAnimationFrame(hold);
+  hold = 0;
+  document.documentElement.style.scrollBehavior = "";
+}
+if (focusBox) {
+  focusBox.addEventListener("click", (e) => {
+    const summary = e.target.closest("summary");
+    if (!summary || !focusBox.contains(summary)) return;
+    e.preventDefault();   // we open and close it ourselves, in this same moment, so nothing is painted in between
+    letGo();
+    document.documentElement.style.scrollBehavior = "auto";   // each small move below is made at once, in every browser
+    const place = summary.getBoundingClientRect().top + scrollY;   // where the title is in the page, at the press
+    let given = 0;                                                  // how far we have moved the page for it so far
+    summary.parentElement.open = !summary.parentElement.open;
+    const start = performance.now();
+    const keep = () => {
+      const owed = summary.getBoundingClientRect().top + scrollY - place - given;
+      if (Math.abs(owed) > .25) { const before = scrollY; scrollBy(0, owed); given += scrollY - before; }
+      if (performance.now() - start < 750) hold = requestAnimationFrame(keep); else letGo();
+    };
+    keep();
+  });
+  // A finger that drags the page has the last word (moving the page under a finger would fight it).
+  addEventListener("touchmove", () => { if (hold) letGo(); }, { passive: true });
+}
 function land(smooth) {
   const id = location.hash.length > 1 && decodeURIComponent(location.hash.slice(1));
   const target = id && document.getElementById(id);
   if (!target) return false;
-  if (target.tagName === "DETAILS" && !target.open && focusBox) {
+  letGo();   // an industry that was just pressed no longer holds the page: we are going somewhere else
+  if (focusBox) {
+    // No glide while we go there: a text that is still gliding stands at its end at once, and the industry we go to
+    // opens at once, so the place we scroll to no longer moves.
     focusBox.classList.add("still");
-    target.open = true;
+    if (target.tagName === "DETAILS" && !target.open) target.open = true;
     requestAnimationFrame(() => requestAnimationFrame(() => focusBox.classList.remove("still")));
   }
   const behavior = smooth && !calm.matches ? "smooth" : "instant";

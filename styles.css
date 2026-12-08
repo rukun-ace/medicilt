@@ -380,6 +380,7 @@ h3 { margin: 0; font: 400 1.5rem/1.2 var(--serif); letter-spacing: -.012em; }
   .pulse-base { animation: none; stroke-dashoffset: 0; opacity: .9; }
   .pulse .pulse-live { animation: none; display: none; }
   * { transition-duration: .01ms !important; }
+  .focus details::details-content { transition: none; }   /* the rule above does not reach this part: an industry opens at once */
 }
 
 /* ---------- Layers ----------
