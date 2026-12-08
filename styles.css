@@ -341,8 +341,9 @@ h3 { margin: 0; font: 400 1.5rem/1.2 var(--serif); letter-spacing: -.012em; }
 
 /* ---------- Layers ----------
    Two, and only where the visitor scrolls: nothing here moves by itself.
-   1. The opening holds while the paper page slides up over it. As the paper arrives, the opening recedes a
-      little: it settles back and dims into the night.
+   1. The opening holds while the paper page slides up over it. As the paper arrives, the opening dims into the
+      night. (It was also scaled back a little, to 94 %: a scaled box no longer reaches the screen's edges, and
+      its glow ended in a seam there. The scale went, the dimming stayed.)
    2. At the end, the page lifts off the contact block, which waits under it.
    Plain position: sticky. main.js only measures (the opening's height, whether the contact block fits the screen).
    Off for reduced motion: the page then simply scrolls. */
@@ -360,14 +361,12 @@ h3 { margin: 0; font: 400 1.5rem/1.2 var(--serif); letter-spacing: -.012em; }
   .foot[data-lift] { position: sticky; bottom: 0; z-index: 0; }
 }
 
-/* The recede, driven by the scroll itself where the browser can (Chrome, Edge, Safari 26). Elsewhere the layers
+/* The dimming, driven by the scroll itself where the browser can (Chrome, Edge, Safari 26). Elsewhere the layers
    work without it. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .hero { transform-origin: 50% 0; animation: recede linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
     .hero::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #02030D; opacity: 0;
                    animation: dim linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
   }
 }
-@keyframes recede { to { transform: scale(.94); } }
 @keyframes dim { to { opacity: .5; } }

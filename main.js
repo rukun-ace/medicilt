@@ -28,8 +28,8 @@ function layoutHero() {
   const W = hero.clientWidth;        // the line is drawn to this width
   const V = window.innerWidth;       // the stylesheet works from this one (100vw), so both give the same numbers
   const gutter = parseFloat(getComputedStyle(hero).paddingLeft) || 0;
-  // The right edge of the headline's own words (its lines are blocks, so the words are measured). The opening may
-  // be scaled down while the page is scrolled (the recede), so the measure is taken back to its real size.
+  // The right edge of the headline's own words (its lines are blocks, so the words are measured), taken from the
+  // opening's own left edge and at its real size, so the measure holds wherever the page is scrolled.
   const box = hero.getBoundingClientRect();
   const k = box.width / hero.offsetWidth || 1;
   let right = 0;
