@@ -16,7 +16,7 @@ function beatPath(width, baseline, start, scale) {
 const hero = document.querySelector("[data-hero]");
 const heroSvg = document.querySelector("[data-pulse-svg]");
 // Are the headline's own letters there yet? (No answer from the browser counts as yes.)
-const lettersIn = () => !document.fonts || !document.fonts.check || ["1em Newsreader", "italic 1em Newsreader", '1em "IBM Plex Sans"'].every((f) => document.fonts.check(f));
+const lettersIn = () => !document.fonts || !document.fonts.check || ["1em Newsreader", '1em "IBM Plex Sans"'].every((f) => document.fonts.check(f));
 // A hidden ruler that reads the stylesheet's two values back as plain numbers: its width is where the heartbeat
 // starts, its height a hundred units of the logo's drawing. The stylesheet works both out, the script draws from them.
 const heroProbe = document.createElement("i");

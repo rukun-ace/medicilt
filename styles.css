@@ -13,8 +13,6 @@
 @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-stretch: 100%; font-display: block; src: url("assets/fonts/ibm-plex-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-stretch: 100%; font-display: block; src: url("assets/fonts/ibm-plex-sans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-stretch: 100%; font-display: block; src: url("assets/fonts/ibm-plex-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 400; font-display: block; src: url("assets/fonts/newsreader-italic-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 400; font-display: block; src: url("assets/fonts/newsreader-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400; font-display: block; src: url("assets/fonts/newsreader-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400; font-display: block; src: url("assets/fonts/newsreader-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 500; font-display: block; src: url("assets/fonts/newsreader-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -128,11 +126,11 @@ main:focus { outline: none; }   /* the skip link moves focus here: the content i
      place at the first paint, whenever the script arrives.
      --line: the width of the widest line of the opening's words. An estimate here, which main.js replaces by the
              measured width once the letters are in. The numbers belong to these words: "medical practice" runs
-             about 6.4 em of the headline's size (a little less at Newsreader's smaller optical sizes), her line
+             about 7 em of the headline's size (a little less at Newsreader's smaller optical sizes), her line
              25.8 em of its own size until it wraps at 34rem.
      --pulse-x: where the heartbeat starts: after the words, and never left of 57 % of the screen.
      --u: one unit of the logo's drawing, as a length on the screen. */
-  --line: max(min(var(--h1) * 7.0356 - 43.96px, var(--h1) * 6.4254), min(var(--hero-line) * 25.83, 34rem));
+  --line: max(min(var(--h1) * 7.6533 - 48.04px, var(--h1) * 6.9859), min(var(--hero-line) * 25.83, 34rem));
   --pulse-x: max(var(--gutter) + var(--line) + 44px, var(--gutter) + (100vw - 2 * var(--gutter)) * .57 + var(--pad) * .14);
   --u: min(1.08px, (100vw - var(--pulse-x) - max(24px, 4.5vw)) / 468);
   background:
@@ -148,7 +146,9 @@ main:focus { outline: none; }   /* the skip link moves focus here: the content i
 }
 .hero-text { align-self: center; position: relative; z-index: 2; padding-bottom: 1rem; }
 h1 { font: 400 var(--h1)/1.04 var(--serif); letter-spacing: -.022em; margin: 0; }
-h1 em { font-style: italic; }
+h1 em { font-style: normal; }   /* the coloured words stand upright: no slanted letters anywhere on the site */
+/* The colour is clipped to the letters' own box. The last letter's tail reaches a little past that box (the "a" of
+   "idea" by about .035 em), so the box is given that room: without it the tail would lose its colour. */
 .lit { color: transparent; -webkit-background-clip: text; background-clip: text; padding-right: .06em; }
 .lit-a { background-image: linear-gradient(90deg, #6FE3FA, #7C92FF); }
 .lit-b { background-image: linear-gradient(90deg, #A98BFF, #F08BE4); }
@@ -248,7 +248,7 @@ h2::before { content: ""; display: block; width: 2.75rem; height: 2px; margin-bo
 .focus.still details::details-content { transition: none; }
 /* The questions an innovator asks, set as questions. */
 .questions { list-style: none; padding: .35rem 0 .35rem 1.25rem; border-left: 2px solid; border-image: linear-gradient(180deg, var(--c1), var(--c2) 42%, var(--c3) 72%, var(--c4)) 1; }
-.questions li { font: italic 400 clamp(1.2rem, 1.6vw, 1.4rem)/1.35 var(--serif); color: var(--ink); }
+.questions li { font: 400 clamp(1.2rem, 1.6vw, 1.4rem)/1.35 var(--serif); color: var(--ink); }
 .questions li + li { margin-top: .45rem; }
 
 .services { list-style: none; margin: 0; padding: 0; counter-reset: s; border-top: 1px solid var(--rule); }
