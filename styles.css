@@ -235,7 +235,9 @@ h1 em { font-style: normal; }   /* the coloured words stand upright: no slanted 
 .say[data-said] .w { animation: word .6s var(--ease) both; animation-delay: calc(var(--i) * .13s); }
 
 /* ---------- Sections ---------- */
-.band { padding: clamp(4.5rem, 9vw, 8.5rem) var(--gutter); }
+/* The room above and under a section. Two sections that meet stand on the same white, so their two rooms read as
+   one gap: each is kept to a little over half of what a section standing alone would have. */
+.band { padding: clamp(3.25rem, 5.5vw, 5.25rem) var(--gutter); }
 .band-mist { background: var(--mist); }
 .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2rem, 6vw, 6rem); }
 .split-gap { margin-top: clamp(3.5rem, 7vw, 6.5rem); }
