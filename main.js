@@ -1,6 +1,7 @@
 // MEDICI LT - design concept.
 // 1. The heartbeat of their logo, drawn as one line across the opening and once more above the footer.
-// 2. The "Industry focus" menu and the phone menu.
+// 2. Their own line after the opening, whose words arrive one by one.
+// 3. The "Industry focus" menu and the phone menu.
 
 // The logo's heartbeat, measured from their logo file: x to the right, y upwards from the line it rests on.
 // A small beat, a tall one, the tallest, with three equal dips: the "M" of MEDICI.
@@ -35,7 +36,7 @@ function layoutHero() {
     const text = hero.querySelector("[data-hero-text]");
     const left = text.getBoundingClientRect().left;
     let right = 0;
-    for (const el of text.querySelectorAll("h1 span, .hero-line")) {
+    for (const el of text.querySelectorAll("h1 > span")) {
       const r = document.createRange();
       r.selectNodeContents(el);
       right = Math.max(right, r.getBoundingClientRect().right);
@@ -51,6 +52,8 @@ function layoutHero() {
     start = parseFloat(ruler.width); scale = parseFloat(ruler.height) / 100;
   }
   hero.parentElement.style.setProperty("--hero-h", `${hero.offsetHeight}px`);
+  const after = hero.parentElement.querySelector("[data-say]");   // their line's screen: held, and lit from the opening
+  if (after) hero.parentElement.style.setProperty("--say-h", `${after.offsetHeight}px`);
 
   const baseline = BEAT_UP * scale + 13;
   const d = beatPath(W, baseline, start, scale);
@@ -72,11 +75,34 @@ if (pulse && !calm.matches) {
   setTimeout(() => { pulse.style.setProperty("--run", "2500ms"); pulse.classList.add("run"); }, 2300);   // after the line has drawn; over by 4.8 s
 }
 
+// Their own line arrives word by word, once, when it has come into view. The words wait only where this script
+// runs and motion is welcome: without either, the sentence simply stands there.
+const say = document.querySelector("[data-say]");
+if (say && !calm.matches && "IntersectionObserver" in window) {
+  const line = say.querySelector("p");
+  const words = line.textContent.trim().split(/\s+/);
+  line.textContent = "";
+  words.forEach((word, i) => {
+    const w = document.createElement("span");
+    w.className = "w"; w.style.setProperty("--i", i); w.textContent = word;
+    line.append(w, i < words.length - 1 ? " " : "");
+  });
+  say.setAttribute("data-wait", "");
+  // "In view": the whole sentence stands clear of the window's lowest sixth.
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    say.removeAttribute("data-wait"); say.setAttribute("data-said", "");
+    io.disconnect();
+  }, { rootMargin: "0px 0px -16% 0px", threshold: 1 }).observe(line);
+}
+
 const footSvg = document.querySelector("[data-foot-svg]");
 function layoutFoot() {
   if (!footSvg) return;
   const W = footSvg.parentElement.clientWidth;
-  const scale = Math.min(0.26, Math.max(0.2, W / 4600));
+  // As large as the width asks for, and never taller than its box (which gives way on a low window): the beat's
+  // height above the line, its deepest dip under it, and the 8 px above it.
+  const scale = Math.min(0.26, Math.max(0.2, W / 4600), (footSvg.parentElement.clientHeight - 8) / (BEAT_UP + 164));
   const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pad")) || 0;
   const left = parseFloat(getComputedStyle(footSvg.closest(".foot")).paddingLeft) || pad;
   footSvg.querySelector("[data-foot-path]").setAttribute("d", beatPath(W, BEAT_UP * scale + 8, left - 55 * scale, scale));
@@ -186,7 +212,7 @@ function land(smooth) {
     requestAnimationFrame(() => requestAnimationFrame(() => focusBox.classList.remove("still")));
   }
   const behavior = smooth && !calm.matches ? "smooth" : "instant";
-  if (target.hasAttribute("data-lift")) scrollTo({ top: document.documentElement.scrollHeight, behavior });
+  if (target.hasAttribute("data-lift")) scrollTo({ top: document.documentElement.scrollHeight - target.offsetHeight, behavior });   // the block's top at the window's top
   else target.scrollIntoView({ block: "start", behavior });
   return true;
 }
@@ -205,14 +231,16 @@ if (land(false)) {
 }
 
 // The opening has arrived: take the mark off, so its words never replay (on a resize, for one).
-setTimeout(() => document.documentElement.classList.remove("arrive"), 1900);
+setTimeout(() => document.documentElement.classList.remove("arrive"), 2300);
 
-// Layer two: the contact block waits under the page only when the whole of it fits under the header.
+// Layer two: the contact block waits under the page (not on a phone, see the stylesheet). The stylesheet needs its height for that:
+// a block taller than the window waits with its top at the window's top. ("data-lift" tells the landing code
+// further down where the block is to be found.)
 const foot = document.querySelector("[data-foot]");
 function lift() {
   if (!foot) return;
-  const room = document.documentElement.clientHeight - 80;   // the header bar, once the page has moved
-  foot.toggleAttribute("data-lift", foot.offsetHeight <= room);
+  foot.style.setProperty("--foot-h", `${foot.offsetHeight}px`);
+  foot.setAttribute("data-lift", "");
 }
 lift();
 if (foot) new ResizeObserver(lift).observe(foot);
@@ -228,6 +256,10 @@ document.addEventListener("focusin", (e) => {
     if (r.bottom <= 0 || r.top >= innerHeight) return;
     const hit = document.elementFromPoint(Math.min(innerWidth - 2, Math.max(1, r.left + r.width / 2)), Math.min(innerHeight - 2, Math.max(1, r.top + r.height / 2)));
     if (!hit || el.contains(hit) || hit.contains(el) || hit.closest(".top")) return;
-    scrollTo({ top: el.closest(".hero") ? 0 : document.documentElement.scrollHeight, behavior: "instant" });
+    if (el.closest(".hero")) { scrollTo({ top: 0, behavior: "instant" }); return; }
+    // The contact block: go to where the page has left it, then on to the element if it stands further down.
+    scrollTo({ top: document.documentElement.scrollHeight - foot.offsetHeight, behavior: "instant" });
+    const under = el.getBoundingClientRect().bottom - innerHeight + 16;
+    if (under > 0) scrollBy({ top: under, behavior: "instant" });
   });
 });
