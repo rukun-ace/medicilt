@@ -424,11 +424,16 @@ h3 { margin: 0; font: 400 var(--t-sub)/1.2 var(--serif); letter-spacing: -.012em
   .focus details::details-content { transition: none; }   /* the rule above does not reach this part: an industry opens at once */
 }
 
+/* The page's height, as a length the stylesheet can count with. Its own kind of value, not handed down: it changes
+   on every frame while an industry opens, and only the page itself needs it. */
+@property --main-h { syntax: "<length>"; inherits: false; initial-value: 1000000px; }
+
 /* ---------- Layers ----------
    Two, and only where the visitor scrolls: nothing here moves by itself.
    1. The dark part scrolls as one: the opening, then their line on a screen of its own. Their line holds while the
       paper page slides up over it, and dims into the night as the paper arrives.
-   2. At the end, the page lifts off the contact block, which fills the window and waits under it.
+   2. At the end the page holds, and the contact block, which fills the window, slides up over it: the same
+      move as the paper over their line, so the block's title comes first.
    Plain position: sticky. main.js only measures (the two dark screens, the contact block).
    Off for reduced motion: the page then simply scrolls. */
 @media (prefers-reduced-motion: no-preference) {
@@ -439,12 +444,11 @@ h3 { margin: 0; font: 400 var(--t-sub)/1.2 var(--serif); letter-spacing: -.012em
   .say { position: sticky; top: min(0px, calc(100svh - var(--say-h, 100svh))); }
   .paper-sheet { position: relative; z-index: 2; margin-top: -100svh; background: var(--paper); box-shadow: 0 -24px 60px -18px rgba(2, 4, 18, .55); }
 
-  /* 2. The page lies on the contact block, which waits under it until the page lifts off. Where the block is
-        taller than the window, it waits with its top at the window's top, and what is left of it scrolls into
-        view once the page has gone (main.js measures its height). Not on a phone: there the block simply
-        follows the page. */
-  main { position: relative; z-index: 1; background: var(--paper); }   /* its own paper, so the block under it never shows through */
-  @media (min-width: 640.02px) { .foot { position: sticky; bottom: min(0px, calc(100svh - var(--foot-h, 100svh))); z-index: 0; } }
+  /* 2. At the end the page holds, and the contact block slides up over it, its title first. The page is far taller
+        than the window, so it holds once its foot has reached the window's foot. main.js measures the page
+        (--main-h): until it has, and without the script, the page never holds. On every screen, a phone too. */
+  main { position: sticky; top: min(0px, calc(100svh - var(--main-h))); z-index: 1; background: var(--paper); }
+  .foot { z-index: 2; box-shadow: 0 -24px 60px -18px rgba(2, 4, 18, .55); }
 }
 
 /* The dimming, driven by the scroll itself where the browser can (Chrome, Edge, Safari 26). Elsewhere the layers
@@ -454,6 +458,11 @@ h3 { margin: 0; font: 400 var(--t-sub)/1.2 var(--serif); letter-spacing: -.012em
     .say::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #02030D; opacity: 0;
                   animation: dim linear both; animation-timeline: scroll(root);
                   animation-range: calc(var(--hero-h, 100svh) + var(--say-h, 100svh) - 100svh) calc(var(--hero-h, 100svh) + var(--say-h, 100svh)); }
+    /* The page's last screen dims a little as the contact block covers it. */
+    main::after { content: ""; position: absolute; inset: auto 0 0 0; height: 130vh; z-index: 4; pointer-events: none; background: #02030D; opacity: 0;
+                  animation: dim-page linear both; animation-timeline: scroll(root);
+                  animation-range: calc(100% - var(--foot-h, 100svh)) 100%; }
   }
 }
 @keyframes dim { to { opacity: .5; } }
+@keyframes dim-page { to { opacity: .3; } }

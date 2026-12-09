@@ -234,33 +234,43 @@ if (land(false)) {
 // The opening has arrived: take the mark off, so its words never replay (on a resize, for one).
 setTimeout(() => document.documentElement.classList.remove("arrive"), 2300);
 
-// Layer two: the contact block waits under the page (not on a phone, see the stylesheet). The stylesheet needs its height for that:
-// a block taller than the window waits with its top at the window's top. ("data-lift" tells the landing code
-// further down where the block is to be found.)
+// Layer two: at the end the page holds while the contact block slides up over it. The stylesheet needs two heights
+// for that: the page's (the page holds once its foot has reached the window's foot) and the block's (for the
+// dimming). ("data-lift" tells the landing code further down where the block is to be found.)
 const foot = document.querySelector("[data-foot]");
+const pageEl = document.querySelector("main");
+let pageH = 0, footH = 0;
 function lift() {
-  if (!foot) return;
-  foot.style.setProperty("--foot-h", `${foot.offsetHeight}px`);
+  if (!foot || !pageEl) return;
+  // Only when a height has changed: the page's changes on every frame while an industry opens.
+  if (pageEl.offsetHeight !== pageH) { pageH = pageEl.offsetHeight; pageEl.style.setProperty("--main-h", `${pageH}px`); }
+  if (foot.offsetHeight !== footH) { footH = foot.offsetHeight; pageEl.style.setProperty("--foot-h", `${footH}px`); }
   foot.setAttribute("data-lift", "");
 }
 lift();
-if (foot) new ResizeObserver(lift).observe(foot);
+if (foot && pageEl) { const watch = new ResizeObserver(lift); watch.observe(foot); watch.observe(pageEl); }
 window.addEventListener("resize", lift);
 
-// Keyboard focus never stays hidden under a layer (WCAG 2.4.11): if the element that took focus is covered,
-// move the page until it is clear: back to the top for the opening, to the end for the contact block.
+// Keyboard focus never stays hidden under a layer (WCAG 2.4.11). An element at the page's end can take focus while
+// the contact block lies over it: the browser glides to where the element would stand if the page did not hold.
+// The page then moves back until the block has left it. Looked at once at the focus, and twice more while the
+// browser's own glide comes to rest. A reader who scrolls in that moment has the last word.
+function uncover(el) {
+  if (!pageEl || !pageEl.contains(el) || document.activeElement !== el) return;
+  const r = el.getBoundingClientRect();
+  if (r.bottom <= 0 || r.top >= innerHeight) return;
+  const hit = document.elementFromPoint(Math.min(innerWidth - 2, Math.max(1, r.left + r.width / 2)), Math.min(innerHeight - 2, Math.max(1, r.top + r.height / 2)));
+  if (!hit || el.contains(hit) || hit.contains(el) || !hit.closest(".foot")) return;
+  scrollTo({ top: pageEl.offsetHeight - innerHeight, behavior: "instant" });
+}
+let looks = [];
+const stopLooking = () => { looks.forEach(clearTimeout); looks = []; };
 document.addEventListener("focusin", (e) => {
   const el = e.target;
-  if (!(el instanceof Element) || !el.closest(".hero, .foot")) return;
-  requestAnimationFrame(() => {
-    const r = el.getBoundingClientRect();
-    if (r.bottom <= 0 || r.top >= innerHeight) return;
-    const hit = document.elementFromPoint(Math.min(innerWidth - 2, Math.max(1, r.left + r.width / 2)), Math.min(innerHeight - 2, Math.max(1, r.top + r.height / 2)));
-    if (!hit || el.contains(hit) || hit.contains(el) || hit.closest(".top")) return;
-    if (el.closest(".hero")) { scrollTo({ top: 0, behavior: "instant" }); return; }
-    // The contact block: go to where the page has left it, then on to the element if it stands further down.
-    scrollTo({ top: document.documentElement.scrollHeight - foot.offsetHeight, behavior: "instant" });
-    const under = el.getBoundingClientRect().bottom - innerHeight + 16;
-    if (under > 0) scrollBy({ top: under, behavior: "instant" });
-  });
+  if (!(el instanceof Element)) return;
+  stopLooking();
+  requestAnimationFrame(() => uncover(el));
+  looks = [450, 900].map((ms) => setTimeout(() => uncover(el), ms));
 });
+addEventListener("wheel", stopLooking, { passive: true });
+addEventListener("touchstart", stopLooking, { passive: true });
