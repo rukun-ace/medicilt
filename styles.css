@@ -335,6 +335,10 @@ h3 { margin: 0; font: 400 var(--t-sub)/1.2 var(--serif); letter-spacing: -.012em
      whole of it still fits a small laptop's window. The room above the words never gets less than the header bar needs. */
   min-height: 100svh; display: flex; flex-direction: column;
   color: #fff; padding: clamp(5.5rem, min(9vw, 14svh), 8.5rem) var(--gutter) clamp(1.1rem, 3.5svh, 1.75rem);
+  /* An address that names this block (a reload on "Contact us") lands with the block's top at the window's top:
+     its own padding clears the header, so the room the page keeps free for the header is taken back here. Safari
+     holds a page at the named place by itself while it loads, so that place has to be the right one. */
+  scroll-margin-top: -5.5rem;
   background:
     radial-gradient(52rem 30rem at 12% 118%, rgba(96, 62, 255, .28), transparent 62%),
     radial-gradient(40rem 24rem at 100% 0%, rgba(36, 196, 238, .1), transparent 62%),
