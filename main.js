@@ -88,12 +88,13 @@ if (say && !calm.matches && "IntersectionObserver" in window) {
     line.append(w, i < words.length - 1 ? " " : "");
   });
   say.setAttribute("data-wait", "");
-  // "In view": the whole sentence stands clear of the window's lowest sixth.
+  // "In view": three quarters of the sentence stand clear of the window's lowest sixth. (Not "all of it": a
+  // browser that counts 99.99 % of it would never tell us, and the words would wait for ever.)
   new IntersectionObserver(([e], io) => {
     if (!e.isIntersecting) return;
     say.removeAttribute("data-wait"); say.setAttribute("data-said", "");
     io.disconnect();
-  }, { rootMargin: "0px 0px -16% 0px", threshold: 1 }).observe(line);
+  }, { rootMargin: "0px 0px -16% 0px", threshold: .75 }).observe(line);
 }
 
 const footSvg = document.querySelector("[data-foot-svg]");
