@@ -397,6 +397,7 @@ h3 { margin: 0; font: 400 var(--t-sub)/1.2 var(--serif); letter-spacing: -.012em
   .foot-row { grid-template-columns: minmax(0, 1fr); row-gap: 1.1rem; }   /* the logo on its own line, the rest under it */
   h2 { margin-bottom: 2.25rem; }
   .side { padding-top: 0; margin-bottom: 1.25rem; max-width: none; }
+  .page-top .back { margin-bottom: 1.25rem; }   /* the way back stands over the title: some room between the two */
   .founder figure { max-width: 20rem; margin-bottom: 2.25rem; }
 }
 @media (max-width: 640px) {
